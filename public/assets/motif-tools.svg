@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" fill="none" stroke="#f4efe4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- فرجار الرسم -->
+  <g transform="translate(96,54)">
+    <circle cx="0" cy="0" r="7"/>
+    <path d="M0 7 L-36 158"/>
+    <path d="M0 7 L36 158"/>
+    <path d="M-44 158 A 56 56 0 0 1 44 158"/>
+    <path d="M-36 158 l-7 17 M36 158 l7 17"/>
+  </g>
+  <!-- مثلث هندسي -->
+  <g transform="translate(258,76)">
+    <path d="M0 0 L0 158 L138 158 Z"/>
+    <path d="M0 0 L138 158"/>
+    <path d="M20 34 L20 128 L102 128 Z" opacity="0.55"/>
+  </g>
+  <!-- عجلة الألوان -->
+  <g transform="translate(492,96)">
+    <circle cx="0" cy="0" r="74"/>
+    <circle cx="0" cy="0" r="26"/>
+    <path d="M0 -74 L0 -26 M0 74 L0 26 M-74 0 L-26 0 M74 0 L26 0"/>
+    <path d="M-52 -52 L-18 -18 M52 52 L18 18 M52 -52 L18 -18 M-52 52 L-18 18"/>
+  </g>
+  <!-- فرشاة -->
+  <g transform="translate(636,64)">
+    <path d="M0 0 L12 0 L12 96 L0 96 Z"/>
+    <path d="M-4 96 L16 96 L16 116 L-4 116 Z"/>
+    <path d="M-4 116 L16 116 L9 162 L3 162 Z"/>
+  </g>
+  <!-- بكرة خيط -->
+  <g transform="translate(150,262)">
+    <rect x="0" y="0" width="74" height="74" rx="7"/>
+    <path d="M0 19 H74 M0 37 H74 M0 55 H74"/>
+  </g>
+  <!-- إزميل -->
+  <g transform="translate(342,262)">
+    <rect x="0" y="0" width="19" height="62" rx="3"/>
+    <path d="M0 62 L19 62 L9.5 90 Z"/>
+  </g>
+  <!-- قلم رصاص -->
+  <g transform="translate(516,262)">
+    <rect x="0" y="0" width="17" height="72" rx="2"/>
+    <path d="M0 72 L17 72 L8.5 96 Z"/>
+    <path d="M8.5 88 L8.5 96"/>
+  </g>
+</svg>

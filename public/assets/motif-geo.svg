@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#d8be79" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+  <g opacity="0.5">
+    <circle cx="120" cy="120" r="94"/>
+    <circle cx="120" cy="120" r="68"/>
+    <circle cx="120" cy="120" r="34"/>
+    <path d="M120 26 L214 120 L120 214 L26 120 Z"/>
+    <path d="M120 52 L188 120 L120 188 L52 120 Z"/>
+    <path d="M120 26 V214 M26 120 H214"/>
+    <path d="M68 68 L172 172 M172 68 L68 172"/>
+  </g>
+  <g opacity="0.34" stroke="#73e2ce">
+    <path d="M120 0 A120 120 0 0 1 240 120"/>
+    <path d="M0 120 A120 120 0 0 1 120 0"/>
+    <path d="M120 240 A120 120 0 0 1 0 120"/>
+    <path d="M240 120 A120 120 0 0 1 120 240"/>
+  </g>
+  <g fill="#d8be79" stroke="none" opacity="0.45">
+    <circle cx="0" cy="0" r="2.6"/><circle cx="240" cy="0" r="2.6"/>
+    <circle cx="0" cy="240" r="2.6"/><circle cx="240" cy="240" r="2.6"/>
+  </g>
+</svg>

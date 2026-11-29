@@ -1,0 +1,25 @@
+{
+  "name": "artnest",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ARTNEST — واجهة ثابتة (public/) + API على Vercel + قاعدة بيانات وتخزين صور على Supabase",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node server/src/dev.js",
+    "dev": "node --watch server/src/dev.js",
+    "set-admin-password": "node server/scripts/set-admin-password.js",
+    "backup": "node server/scripts/backup.js",
+    "clean-test-data": "node server/scripts/clean-test-data.js"
+  },
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}

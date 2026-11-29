@@ -1,0 +1,129 @@
+/* ==========================================================================
+   ARTNEST — mobile layer for the internal platform (platform.html)
+   Fixes the top bar overflowing off-screen on phones, plus the most common
+   small-screen layout problems inside the app.
+   Loaded last so it wins over earlier rules.
+   ========================================================================== */
+
+/* ---------- 1. Top bar: stop the action cluster from being pushed off ---------- */
+@media (max-width: 900px) {
+  :root { --topbar-h: 64px; }
+
+  .topbar {
+    gap: 8px;
+    padding: 0 10px;
+    /* allow a second row for search instead of squeezing everything */
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--topbar-h);
+    padding-block: 8px;
+    row-gap: 8px;
+  }
+  .brand { gap: 8px; min-width: 0; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+  .brand-txt b { font-size: 13.5px; }
+  .brand-txt span { display: none; }
+
+  /* search becomes its own full-width row (the desktop rule hides it <860px) */
+  .search {
+    display: flex !important;
+    order: 10;
+    flex: 1 1 100%;
+    max-width: none;
+    min-width: 0;
+    margin-inline-start: 0;
+    height: 38px;
+    padding: 0 12px;
+  }
+  .search kbd { display: none; }
+
+  .top-actions { gap: 6px; flex: 0 0 auto; margin-inline-start: auto; }
+  .icon-btn { width: 38px; height: 38px; border-radius: 11px; }
+
+  /* keep the wallet compact: number only */
+  .wallet-pill { height: 36px; padding: 0 10px; }
+  .wallet-pill span { display: none; }
+
+  /* avatar only, no name/level */
+  .who { padding: 3px; border-radius: 50%; }
+  .who > span:last-child { display: none; }
+  .who img, .who .av { width: 32px; height: 32px; }
+}
+
+/* very small phones: drop the menu label spacing and shrink further */
+@media (max-width: 420px) {
+  .topbar { padding-inline: 8px; gap: 6px; }
+  .brand-txt { display: none; }          /* logo mark is enough */
+  .icon-btn { width: 36px; height: 36px; }
+  .wallet-pill { padding: 0 8px; }
+  .wallet-pill b { font-size: 12px; }
+  .search { height: 36px; }
+  .search input { font-size: 12.5px; }
+}
+
+/* ---------- 2. Page shells: no horizontal scroll ---------- */
+@media (max-width: 900px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .app, .main, .page, .wrap, .content, .container { max-width: 100%; }
+  /* long unbroken strings (emails, urls, ids) must wrap instead of stretching */
+  .card, .panel, .box, .row, .item, td, th, p, li, b, span { overflow-wrap: anywhere; }
+  /* tables scroll inside their own box, never the page */
+  .table-wrap, .tbl-wrap, .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { min-width: 520px; }
+}
+
+/* ---------- 3. Drawer: full-height, safe-area aware ---------- */
+@media (max-width: 900px) {
+  .drawer {
+    width: min(86vw, 330px);
+    max-width: 86vw;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .drawer-nav { -webkit-overflow-scrolling: touch; }
+  .profile-chip { max-width: 100%; }
+  .profile-chip b, .profile-chip span { overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ---------- 4. Cards / grids collapse to one column ---------- */
+@media (max-width: 760px) {
+  .grid, .grid-2, .grid-3, .grid-4, .cards, .stats, .kpis,
+  .two-col, .three-col, .cols-2, .cols-3, .split {
+    grid-template-columns: 1fr !important;
+  }
+  .hero, .hero-row, .page-head, .head-row { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hero h1, .page-head h1 { font-size: clamp(19px, 5.2vw, 26px); line-height: 1.35; }
+  .card { padding: 16px; border-radius: 16px; }
+  .btn { min-height: 42px; }          /* comfortable tap target */
+  .btn-sm { min-height: 36px; }
+  input, select, textarea { font-size: 16px !important; } /* stops iOS zoom-on-focus */
+}
+
+/* ---------- 5. Modals: full screen on phones ---------- */
+@media (max-width: 640px) {
+  .modal, .modal-card, .sheet, .dialog, .checkout-card, .quiz-modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92vh !important;
+    border-radius: 18px 18px 0 0 !important;
+    margin: 0 !important;
+  }
+  .modal-body, .sheet-body { padding: 14px; }
+}
+
+/* ---------- 6. Sticky bars must not cover content ---------- */
+@media (max-width: 900px) {
+  .lec-side, .side-sticky, .sticky-side { position: static !important; top: auto !important; }
+  .fab, .floating-actions { bottom: calc(14px + env(safe-area-inset-bottom, 0)); }
+}
+
+/* ---------- 7. Charts / canvases / media never overflow ---------- */
+@media (max-width: 900px) {
+  canvas, svg, img, video, iframe { max-width: 100%; }
+  .chart, .chart-box, .graph { overflow-x: auto; }
+}
+
+/* ---------- 8. Touch niceties ---------- */
+@media (hover: none) and (pointer: coarse) {
+  .icon-btn:hover, .btn:hover, .nav-item:hover, .card:hover { transform: none !important; }
+  .nav-item, .drawer-nav button { min-height: 44px; }
+}
